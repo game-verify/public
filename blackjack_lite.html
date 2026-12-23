@@ -472,6 +472,7 @@ function calcV2(serverSeed, clientSeed, nonce, round) {
       function BlackjackLite() {
         const [state, setState, bind] = useInputControl({
           serverSeed: qs.s || "",
+          serverSeedHash: qs.h || "",
           clientSeed: qs.c || "",
           nonce: initialNonce,
           round: roundFromQuery !== null ? roundFromQuery : DEFAULT_ROUND,
@@ -495,7 +496,8 @@ function calcV2(serverSeed, clientSeed, nonce, round) {
             "&n=" +
             nonce +
             "&r=" +
-            count;
+            count +
+            (state.serverSeedHash ? "&h=" + encodeURIComponent(state.serverSeedHash) : "");
           return location.href.replace(/\?.*$/, "") + query;
         };
 
@@ -532,6 +534,11 @@ function calcV2(serverSeed, clientSeed, nonce, round) {
                 </div>
                 <div className="col-md-6">
                   <Field label="Client Seed" placeholder="clientSeed" {...bind("clientSeed")} />
+                </div>
+              </div>
+              <div className="form-row">
+                <div className="col-md-12">
+                  <Field label="Server Seed Hash" placeholder="serverSeedHash" {...bind("serverSeedHash")} />
                 </div>
               </div>
               <div className="form-row">

@@ -89,7 +89,8 @@
       const [state, setState, bind] = useInputControl({
         clientSeed: qs.c||'',
         serverSeed: qs.s||'',
-        nonce: parseInt(qs.n)||'',
+        serverSeedHash: qs.h||'',
+        nonce: Number.isFinite(parseInt(qs.n)) ? parseInt(qs.n) : '',
         round: parseInt(qs.r)||10
       });
       return (
@@ -99,6 +100,7 @@
           <h2 class="text-center">Input</h2>
           <form className="py-5">
             <Input placeholder="Server Seed" {...bind('serverSeed')} />
+            <Input placeholder="Server Seed Hash" {...bind('serverSeedHash')} />
             <Input placeholder="Client Seed (Hashed)" {...bind('clientSeed')} />
             <Input placeholder="Nonce" {...bind('nonce')} />
             <Input placeholder="Rounds" {...bind('round')} />

@@ -113,6 +113,7 @@
     </div>
     <div class="form-item tc">
       <input id="serverSeed" type="text" placeholder="ServerSeed">
+      <input id="serverSeedHash" type="text" placeholder="ServerSeedHash">
       <input id="clientSeed" type="text" placeholder="ClientSeed">
       <input id="nonce" type="text" placeholder="">
     </div>
@@ -124,9 +125,11 @@
   <h2>Card generation algorithm</h2>
   <pre class="script_box"><code id="card_script_clone" class="javascript"></code></pre>
   <script>
-    let serverSeed, clientSeed, nonce, issus, range, search = decodeURIComponent(window.location.search);
+    let serverSeed, serverSeedHash, clientSeed, nonce, issus, range, search = decodeURIComponent(window.location.search);
     serverSeed = search.match(/[\?|&]s=([^&]+)/);
     serverSeed = serverSeed ? serverSeed[1] : "";
+    serverSeedHash = search.match(/[\?|&]h=([^&]+)/);
+    serverSeedHash = serverSeedHash ? serverSeedHash[1] : "";
     clientSeed = search.match(/[\?|&]c=([^&]+)/);
     clientSeed = clientSeed ? clientSeed[1] : "";
     nonce = search.match(/[\?|&]n=([^&]+)/);
@@ -158,6 +161,7 @@
 
       let $button = document.getElementById("button");
       let $serverSeed = document.getElementById("serverSeed");
+      let $serverSeedHash = document.getElementById("serverSeedHash");
       let $clientSeed = document.getElementById("clientSeed");
       let $nonce = document.getElementById("nonce");
       let $cards = document.getElementById("cards");
@@ -200,11 +204,16 @@
 
       $button.addEventListener("click", function(){
         let query = '?s=' + $serverSeed.value + '&c=' + $clientSeed.value + '&n=' + $nonce.value;
+        if ($serverSeedHash.value) query += '&h=' + $serverSeedHash.value;
         location.replace(location.href.replace(/\?*.*$/, query));
       }, false)
 
       if (clientSeed) {
         $clientSeed.value = clientSeed;
+      }
+
+      if (serverSeedHash) {
+        $serverSeedHash.value = serverSeedHash;
       }
 
       if (nonce) {

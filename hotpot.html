@@ -120,7 +120,7 @@
     });
 
     function getWinArea(hotpotGameResult) {
-      if (!hotpotGameResult) {
+      if (hotpotGameResult === '' || hotpotGameResult == null) {
         return [];
       }
       const result = [];

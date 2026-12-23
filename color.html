@@ -26,6 +26,9 @@
                     placeholder="Server Seed" />
             </div>
             <div class="form-group">
+                <input :value="server_seed_hash" @change="server_seed_hash = $event.target.value" class="form-control" placeholder="Server Seed Hash" />
+            </div>
+            <div class="form-group">
                 <input :value="client_seed" @change="client_seed = $event.target.value" class="form-control"
                     placeholder="Client Seed" />
             </div>
@@ -61,6 +64,7 @@
             /** inputs */
             client_seed: qs.c || "",
             server_seed: qs.s || "",
+            server_seed_hash: qs.h || "",
             nonce: parseInt(qs.n) || 0,
         },
         computed: {

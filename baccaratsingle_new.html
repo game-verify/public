@@ -125,6 +125,7 @@
       const [state, setState, bind] = useInputControl({
         clientSeed: qs.c||'',
         serverSeed: qs.s||'',
+        serverSeedHash: qs.h||'',
         nonce: qs.n||''
       });
 
@@ -162,6 +163,7 @@
           <h2 class="text-center">Input</h2>
           <form className="py-5">
             <Input placeholder="Server Seed" {...bind('serverSeed')} />
+            <Input placeholder="Server Seed Hash" {...bind('serverSeedHash')} />
             <Input placeholder="Client Seed (Hashed)" {...bind('clientSeed')} />
             <Input placeholder="Nonce" {...bind('nonce')} />
           </form>

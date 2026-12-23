@@ -26,6 +26,9 @@
         <input :value="server_seed" @change="server_seed = $event.target.value" class="form-control" placeholder="Server Seed">
       </div>
       <div class="form-group">
+        <input :value="server_seed_hash" @change="server_seed_hash = $event.target.value" class="form-control" placeholder="Server Seed Hash">
+      </div>
+      <div class="form-group">
         <input :value="nonce" @change="nonce = $event.target.value" class="form-control" placeholder="Nonce">
       </div>
     </form>
@@ -69,6 +72,7 @@
       /** inputs */
       client_seed: qs.c || '',
       server_seed: qs.s || '',
+      server_seed_hash: qs.h || '',
       nonce: parseInt(qs.n) || 0,
       allCards: [],
       flower_list: ["♠", "♥", "♣", "♦"],

@@ -198,8 +198,8 @@
         }
       };
       var hash_url = window.location.search
-      if ((/\?hash=/).test(hash_url)) {
-        var hash = hash_url.replace(/\?hash=/, '')
+      var hash = new URLSearchParams(hash_url).get('hash')
+      if (hash) {
         $('#game_hash_input').val(hash)
         $('#game_verify_submit').click()
       }
